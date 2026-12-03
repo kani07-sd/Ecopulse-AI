@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPulse-AI | Intelligent Energy Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">◉</span><span>EcoPulse<span class="accent">-AI</span></span></a>
+      <div class="top-actions"><span class="demo-pill"><i></i> SIMULATION MODE</span><span class="avatar">EP</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">INTELLIGENT ENERGY ANALYTICS</p>
+        <h1>Understand your energy.<br><span>Shape a smarter tomorrow.</span></h1>
+        <p class="hero-copy">Monitor simulated power usage, discover unusual patterns and explore data-driven energy insights.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="primary-btn" id="simulateBtn">＋ Generate reading</button>
+        <button class="ghost-btn" id="resetBtn">Reset demo</button>
+      </div>
+    </section>
+
+    <div class="notice"><span>ⓘ</span><span><b>Demo environment:</b> All readings are simulated for software demonstration. No physical meter or sensor is connected.</span></div>
+
+    <section class="section-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>Energy snapshot</h2></div><span class="updated" id="updatedAt">Loading readings…</span></section>
+    <section class="metrics">
+      <article class="metric-card featured"><div class="metric-top"><span>Current power</span><span class="metric-icon">ϟ</span></div><strong id="powerValue">—</strong><small>W · simulated total load</small><div class="meter-line"><span></span></div></article>
+      <article class="metric-card"><div class="metric-top"><span>Voltage</span><span class="metric-icon">⌁</span></div><strong id="voltageValue">—</strong><small>V · average supply</small></article>
+      <article class="metric-card"><div class="metric-top"><span>Current</span><span class="metric-icon">∿</span></div><strong id="currentValue">—</strong><small>A · estimated total</small></article>
+      <article class="metric-card"><div class="metric-top"><span>Energy recorded</span><span class="metric-icon">▦</span></div><strong id="energyValue">—</strong><small>kWh · demo dataset</small></article>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">ANALYTICS</p><h2>Consumption intelligence</h2></div></section>
+    <section class="charts-grid">
+      <article class="panel wide"><div class="panel-heading"><div><h3>Power consumption trend</h3><p>Recent simulated system readings</p></div><span class="live-tag">● HISTORY</span></div><div class="chart-wrap"><canvas id="historyChart"></canvas></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Appliance breakdown</h3><p>Energy share by category</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="applianceChart"></canvas></div><div id="applianceLegend" class="legend"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>AI usage forecast</h3><p>Next six simulated intervals · watts</p></div><span class="live-tag purple">● MODEL</span></div><div class="chart-wrap"><canvas id="forecastChart"></canvas></div><p class="micro-note">Baseline trend estimate using linear regression on recent readings.</p></article>
+      <article class="panel"><div class="panel-heading"><div><h3>AI anomaly monitor</h3><p>Isolation Forest pattern screening</p></div><span class="live-tag purple">● AI SCAN</span></div><div class="anomaly-summary"><div class="anomaly-number" id="anomalyCount">—</div><div><b>Unusual intervals</b><p>Flagged in the demo history</p></div></div><div id="alertList" class="alert-list"></div></article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel cost-panel"><div class="panel-heading"><div><h3>Estimated energy cost</h3><p>Illustrative cost based on recorded demo kWh</p></div></div><div class="cost-value">₹<strong id="costValue">—</strong></div><label class="tariff-label" for="tariff">Tariff assumption (₹ per kWh)</label><div class="tariff-row"><input type="number" id="tariff" min="0" step="0.5" value="8"><span>₹ / kWh</span></div><p class="micro-note">Change the tariff to explore different cost assumptions. This is not a utility bill.</p></article>
+      <article class="panel insight-panel"><div class="panel-heading"><div><h3>Energy insight</h3><p>Automated observation from this demo dataset</p></div><span class="spark">✦</span></div><p id="insightText">Analysing the current dataset…</p><div class="insight-footer">ECoPulse intelligence · demo analysis</div></article>
+    </section>
+
+    <footer><span>EcoPulse-AI <b>·</b> Software simulation prototype</span><span>Built for learning, experimentation & smarter energy awareness</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
